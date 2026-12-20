@@ -1,0 +1,24 @@
+# MX Keypad launcher config
+#
+#   <button 0-8> <icon.jpg> url  <url>
+#   <button 0-8> <icon.jpg> exec <program> [args...]
+#
+# Buttons are numbered 0-8 left-to-right, top-to-bottom.
+# Icons are bring-your-own: 118x118 JPEG files. A missing or unreadable icon
+# logs a warning and leaves the key display unchanged; the button still works.
+# `url` opens with xdg-open. `exec` runs the program directly: arguments are
+# split on whitespace with no shell, so quoting and pipes are not supported.
+# A leading ~ in the icon path or any exec argument expands to $HOME.
+#
+# After editing: systemctl --user restart keypad-launcher
+#
+# Examples (remove the leading # to enable):
+#
+# 0  ~/.config/logilinux/icons/home.jpg     url  https://example.com
+# 1  ~/.config/logilinux/icons/steam.jpg    exec steam
+# 2  ~/.config/logilinux/icons/game.jpg     exec steam steam://rungameid/<appid>
+# 3  ~/.config/logilinux/icons/terminal.jpg exec kitty
+#
+# Open a URL in a Firefox Multi-Account Container (requires the
+# "Open external links in a container" add-on):
+# 4  ~/.config/logilinux/icons/work.jpg     exec firefox ext+container:name=Work&url=https://mail.google.com

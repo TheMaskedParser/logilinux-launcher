@@ -26,6 +26,9 @@ target_link_libraries(keypad-set-color PRIVATE logilinux)
 add_executable(keypad-set-gif keypad-set-gif.cpp)
 target_link_libraries(keypad-set-gif PRIVATE logilinux)
 
+add_executable(keypad-launcher keypad-launcher.cpp)
+target_link_libraries(keypad-launcher PRIVATE logilinux)
+
 # Install tools
 install(TARGETS 
     logilinux-devices
@@ -35,5 +38,6 @@ install(TARGETS
     keypad-set-image
     keypad-set-color
     keypad-set-gif
+    keypad-launcher
     RUNTIME DESTINATION bin
 )

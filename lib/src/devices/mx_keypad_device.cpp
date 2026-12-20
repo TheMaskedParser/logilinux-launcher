@@ -354,6 +354,10 @@ void MXKeypadDevice::startMonitoring() {
         continue; // Timeout, check if still monitoring
       }
 
+      if (pfd.revents & (POLLERR | POLLHUP | POLLNVAL)) {
+        break; // Device disconnected
+      }
+
       if (!(pfd.revents & POLLIN)) {
         continue; // No data available
       }

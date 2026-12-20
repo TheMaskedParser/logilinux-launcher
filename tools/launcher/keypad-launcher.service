@@ -1,0 +1,12 @@
+[Unit]
+Description=MX Keypad button launcher
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=%h/.local/bin/keypad-launcher
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

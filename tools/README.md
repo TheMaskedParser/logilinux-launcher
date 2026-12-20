@@ -286,6 +286,47 @@ sudo keypad-set-gif --no-loop 3 intro.gif
 
 **Note:** GIF is scaled to 118x118 pixels. Animation runs until Ctrl+C. Requires giflib and libjpeg support.
 
+#### `keypad-launcher`
+
+Persistent daemon that puts icons on the LCD buttons and launches a URL or program when a button is pressed. If the keypad reconnects, the daemon puts the icons back automatically.
+
+**Usage:**
+```bash
+keypad-launcher [--config PATH]
+```
+
+**Install as a systemd user service:**
+```bash
+./tools/launcher/install.sh
+```
+
+The installer builds the binary and copies it to `~/.local/bin`. It also installs a udev rule (with sudo) so your desktop session can use the keypad, and installs the systemd user unit. If you have no config yet, it writes an example one. It never overwrites an existing config and ships no icons. The service is enabled only once at least one button is configured.
+
+**Config** (`~/.config/logilinux/keypad-launcher.conf`):
+```
+# <button 0-8> <icon.jpg> url  <url>
+# <button 0-8> <icon.jpg> exec <program> [args...]
+0  ~/.config/logilinux/icons/home.jpg   url  https://example.com
+1  ~/.config/logilinux/icons/steam.jpg  exec steam
+2  ~/.config/logilinux/icons/game.jpg   exec steam steam://rungameid/<appid>
+3  ~/.config/logilinux/icons/work.jpg   exec firefox ext+container:name=Work&url=https://mail.google.com
+```
+
+- Buttons are numbered 0-8 left-to-right, top-to-bottom.
+- `url` opens with `xdg-open`.
+- `exec` runs the program directly. Arguments are split on whitespace and no shell is involved, so quoting, pipes, and `$VARS` don't work. To run something more complex, wrap it in a script.
+- A leading `~` in the icon path or in any `exec` argument expands to `$HOME`.
+- Line 3 opens a URL in a Firefox Multi-Account Container. It needs the "Open external links in a container" add-on.
+- After you edit the config, run `systemctl --user restart keypad-launcher`.
+
+**Icons** are bring-your-own 118x118 JPEGs. A missing or unreadable icon is not fatal: the daemon logs a warning, leaves that key's display unchanged, and the button still works. To convert any image, including SVGs and installed app icons:
+```bash
+magick -background none input.svg -resize 118x118 -gravity center \
+  -background black -extent 118x118 -flatten -quality 90 output.jpg
+```
+
+**Logs:** `journalctl --user -u keypad-launcher -f`
+
 ---
 
 ## Bash Integration Examples
